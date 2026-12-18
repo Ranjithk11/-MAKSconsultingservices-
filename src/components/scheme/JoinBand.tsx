@@ -14,7 +14,7 @@ export function JoinBand() {
             Send MAKS on WhatsApp.
           </h2>
           <p className="mt-5 max-w-lg text-base leading-7 text-white/70">
-            Send the word MAKS to {studio.phoneDisplay}. A person replies about the next group of ten. You can also write from the form.
+            Send the word MAKS to {studio.phoneDisplay}. A person replies about the service you need. You can also write from the form.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a

@@ -1,5 +1,6 @@
 import "server-only";
 
+import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
@@ -94,6 +95,19 @@ function database() {
       from_number TEXT NOT NULL,
       body TEXT NOT NULL,
       created_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+      password_hash TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS sessions (
+      token TEXT PRIMARY KEY,
+      user_id INTEGER NOT NULL,
+      created_at TEXT NOT NULL,
+      FOREIGN KEY (user_id) REFERENCES users(id)
     );
   `);
   globalForDb.maksDb = db;
@@ -219,6 +233,50 @@ export function storeInboundWhatsApp(input: Omit<InboundWhatsApp, "id" | "create
        VALUES (?, ?, ?, ?)`,
     )
     .run(input.messageId, input.fromNumber, input.body, createdAt);
+}
+
+export type Account = {
+  id: number;
+  name: string;
+  email: string;
+  passwordHash: string;
+};
+
+export function createAccount(input: { name: string; email: string; passwordHash: string }) {
+  const createdAt = new Date().toISOString();
+  try {
+    const result = database()
+      .prepare(
+        `INSERT INTO users (name, email, password_hash, created_at)
+         VALUES (?, ?, ?, ?)`,
+      )
+      .run(input.name, input.email.trim().toLowerCase(), input.passwordHash, createdAt);
+    return { id: Number(result.lastInsertRowid), name: input.name, email: input.email.trim().toLowerCase() };
+  } catch {
+    return null;
+  }
+}
+
+export function findAccountByEmail(email: string): Account | null {
+  const row = database()
+    .prepare("SELECT id, name, email, password_hash FROM users WHERE email = ?")
+    .get(email.trim().toLowerCase());
+  if (!row) return null;
+  return {
+    id: Number(row.id),
+    name: text(row.name),
+    email: text(row.email),
+    passwordHash: text(row.password_hash),
+  };
+}
+
+export function createSession(userId: number) {
+  const token = randomBytes(32).toString("hex");
+  const createdAt = new Date().toISOString();
+  database()
+    .prepare("INSERT INTO sessions (token, user_id, created_at) VALUES (?, ?, ?)")
+    .run(token, userId, createdAt);
+  return token;
 }
 
 export function listInboundWhatsApp(limit = 40): InboundWhatsApp[] {

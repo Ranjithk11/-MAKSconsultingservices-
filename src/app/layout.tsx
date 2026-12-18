@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { StudioDock } from "@/components/dock/StudioDock";
 import { siteUrl, studio } from "@/content/site";
 import "./globals.css";
 
@@ -24,26 +23,24 @@ export const metadata: Metadata = {
     default: `${studio.scheme} · ${studio.city}`,
     template: `%s · ${studio.short}`,
   },
-  description: `${studio.name} in ${studio.city}: coin scheme, financial advice, business consulting, digital investment, website development, and marketing suggestions.`,
+  description: `${studio.name} in ${studio.city}: digital services, financial advice, business strategy, digital investments, websites and IT, marketing, staffing, and layout design.`,
   openGraph: {
-    title: studio.name,
-    description: `Six services from one desk in ${studio.city}. Each service has its own page.`,
+    title: studio.scheme,
+    description: `Eight services from ${studio.name} in ${studio.city}. Each service has its own page.`,
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "/images/logo.png",
-        width: 639,
-        height: 313,
-        alt: "MAKS Business Consulting and Services",
+        url: "/images/maklog2.png",
+        alt: studio.scheme,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: studio.name,
-    description: `Six services from one desk in ${studio.city}.`,
-    images: ["/images/logo.png"],
+    title: studio.scheme,
+    description: `Eight services from ${studio.name} in ${studio.city}.`,
+    images: ["/images/maklog2.png"],
   },
 };
 
@@ -62,7 +59,7 @@ const jsonLd = {
     addressCountry: "IN",
   },
   description:
-    `${studio.name} in ${studio.city}. Coin scheme, financial advice, business consulting, digital investment, websites, and marketing suggestions.`,
+    `${studio.name} in ${studio.city}. Digital services, financial advice, business strategy, digital investments, websites and IT, marketing, staffing, and layout design.`,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -83,7 +80,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
-        <StudioDock />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

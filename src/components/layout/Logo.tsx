@@ -11,7 +11,7 @@ export function Logo({
   return (
     <Image
       src="/images/logo.png"
-      alt="MAKS Business Consulting and Services"
+      alt="MAKS Business Consulting and Services LLP"
       width={639}
       height={313}
       priority={priority}

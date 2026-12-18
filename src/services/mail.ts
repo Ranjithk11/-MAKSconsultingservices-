@@ -61,7 +61,7 @@ function acknowledgement(lead: Lead) {
   ].join("\n");
   const html = `
     <div style="background:#f3efe6;padding:32px;font-family:Georgia,serif;color:#1c1915">
-      <p style="letter-spacing:0.18em;text-transform:uppercase;font-size:12px;font-family:Arial,sans-serif;color:#8d6840">MAKS Consulting Services</p>
+      <p style="letter-spacing:0.18em;text-transform:uppercase;font-size:12px;font-family:Arial,sans-serif;color:#8d6840">${studio.name}</p>
       <h1 style="font-weight:normal;font-size:28px;margin:8px 0 16px">We have your note.</h1>
       <p style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6">
         Reference <strong>${lead.reference}</strong><br/>

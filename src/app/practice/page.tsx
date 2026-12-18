@@ -18,7 +18,7 @@ export default function PracticePage() {
         One service is named before the work starts.
       </h1>
       <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-        {studio.name} keeps six services. They are not bundled into a single pitch. A coin-scheme group, a financial brief, a consulting season, a digital-holding review, a website, and a marketing note each end with something you can read.
+        {studio.name} keeps eight services. They are not bundled into a single pitch. Digital work, advice, strategy, investments, a website, marketing, staffing, and a layout each end with something you can read.
       </p>
       <ol className="mt-12 grid gap-4 sm:grid-cols-2">
         {engagement.map((step) => (

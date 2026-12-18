@@ -1,5 +1,5 @@
 import { Logo } from "@/components/layout/Logo";
-import { joinWhatsAppHref, scheme, studio } from "@/content/site";
+import { joinWhatsAppHref, studio } from "@/content/site";
 
 export function StudioCard() {
   const whatsApp = joinWhatsAppHref();
@@ -51,7 +51,7 @@ export function StudioCard() {
             >
               {studio.phoneDisplay}
             </a>
-            . Send the word MAKS. The monthly draw is {scheme.draw.toLowerCase()}, confirmed on a WhatsApp call.
+            . Send the word MAKS. A person replies.
           </dd>
         </div>
       </dl>

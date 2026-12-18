@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/practice",
     "/services",
     "/contact",
+    "/login",
+    "/register",
     ...serviceSlugs.map((slug) => `/services/${slug}`),
   ];
   return paths.map((path) => ({

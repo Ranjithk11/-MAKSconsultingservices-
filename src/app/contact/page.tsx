@@ -22,8 +22,7 @@ export default function ContactPage({
         Name the service. A person replies.
       </h1>
       <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-        Choose coin scheme, advice, consulting, digital investment, a website, or a marketing note.
-        Or send the word MAKS on WhatsApp to {studio.phoneDisplay}.
+        Choose the service, then send the note. Or send the word MAKS on WhatsApp to {studio.phoneDisplay}.
       </p>
       <div className="mt-12 grid items-start gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">

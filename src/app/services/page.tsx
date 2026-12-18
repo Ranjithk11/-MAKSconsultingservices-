@@ -8,7 +8,7 @@ import { studio } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `Six services from ${studio.name} in ${studio.city}: coin scheme, financial advice, business consulting, digital investment, websites, and marketing suggestions.`,
+  description: `Eight services from ${studio.name} in ${studio.city}.`,
 };
 
 export default function ServicesPage() {
@@ -20,7 +20,7 @@ export default function ServicesPage() {
       </div>
       <ServiceSubline tone="onLight" />
       <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-        Read the one that matches the work. The coin scheme keeps its group rules and payout table. The others are advice, an engagement, or a build — and they say so.
+        Read the one that matches the work. Each service is its own page, written for that job.
       </p>
       <ol className="mt-12 divide-y divide-border border-y border-border">
         {offerings.map((offering) => (

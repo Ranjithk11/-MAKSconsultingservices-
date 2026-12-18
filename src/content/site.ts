@@ -1,12 +1,12 @@
 import { getOffering, offerings, serviceSlugs } from "@/content/offerings";
 
 export { offerings, serviceSlugs, getOffering } from "@/content/offerings";
-export type { Offering, OfferingSlug } from "@/content/offerings";
+export type { Offering, ServiceSlug as OfferingSlug } from "@/content/offerings";
 
 export const studio = {
-  name: "MAKS Consulting Services",
+  name: "MAKS Consulting Services LLP",
   short: "MAKS",
-  scheme: "MAKS Business Consulting and Services",
+  scheme: "MAKS Business Consulting and Services LLP",
   city: "Hyderabad",
   region: "Telangana",
   email: "maksconsulting.in@gmail.com",
@@ -18,7 +18,7 @@ export const studio = {
   hours: "Monday to Friday, 10:00–18:00 IST",
   visit: "Hyderabad, Telangana. Visits by appointment.",
   greeting: "MAKS",
-  tagline: "Empower Insights. Stronger Tomorrow.",
+  tagline: "Smarter Insights. Stronger Tomorrow.",
   motto: "Smart minds · Wise decisions · Sustainable growth",
   // partners: "CaryPact · BOT Chain",
 };
@@ -143,7 +143,7 @@ export const engagement = [
   {
     index: "02",
     title: "Separate",
-    body: "The coin scheme, advice, consulting, digital holdings, a website, and a marketing note are different pieces of work. We name which one this is.",
+    body: "Digital services, advice, strategy, investments, websites, marketing, staffing, and layout design are separate pieces of work. We name which one this is.",
   },
   {
     index: "03",

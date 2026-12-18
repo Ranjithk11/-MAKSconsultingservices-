@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Schedule } from "@/components/scheme/Schedule";
 import { OfferingView } from "@/components/services/OfferingView";
 import { getOffering, serviceSlugs } from "@/content/offerings";
 
@@ -32,9 +31,6 @@ export default async function ServicePage({
   if (!offering) notFound();
 
   return (
-    <OfferingView
-      offering={offering}
-      extra={offering.slug === "coin-scheme" ? <Schedule /> : undefined}
-    />
+    <OfferingView offering={offering} />
   );
 }

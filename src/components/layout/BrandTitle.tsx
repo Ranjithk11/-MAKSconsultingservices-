@@ -41,7 +41,7 @@ export function ServiceSubline({
 }) {
   return (
     <nav
-      aria-label="Six services"
+      aria-label="Eight services"
       className={cn(
         "mt-4 max-w-3xl text-sm leading-7 sm:text-base",
         tone === "onDark" ? "text-white/70" : "text-muted-foreground",
