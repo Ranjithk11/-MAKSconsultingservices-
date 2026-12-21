@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState } from "react";
+import { ServiceCard } from "@/components/home/ServiceCard";
 import { offerings } from "@/content/offerings";
 import { cn } from "@/lib/utils";
 
@@ -66,18 +66,7 @@ export function ServiceSlider() {
         >
           {offerings.map((offering) => (
             <li key={offering.slug} className="w-[84%] shrink-0 snap-start">
-              <Link
-                href={`/services/${offering.slug}`}
-                className="flex h-full min-h-64 flex-col rounded-3xl border border-[#071a33]/10 bg-card p-6 shadow-[0_22px_50px_-32px_rgba(7,26,51,0.55)]"
-              >
-                <p className="text-sm tracking-[0.18em] text-brass">{offering.index}</p>
-                <h3 className="mt-3 font-heading text-3xl leading-tight tracking-tight">{offering.name}</h3>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{offering.short}</p>
-                <p className="mt-4 text-sm leading-6">{offering.promise}</p>
-                <span className="mt-auto pt-6 text-sm underline decoration-brass underline-offset-4">
-                  Read {offering.name.toLowerCase()}
-                </span>
-              </Link>
+              <ServiceCard offering={offering} />
             </li>
           ))}
         </ul>

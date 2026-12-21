@@ -49,8 +49,22 @@ export type InboundWhatsApp = {
 
 const globalForDb = globalThis as unknown as { maksDb?: DatabaseSync };
 
+function ensureUserColumns(db: DatabaseSync) {
+  const columns = db.prepare("PRAGMA table_info(users)").all();
+  const names = new Set(columns.map((column) => text(column.name)));
+  if (!names.has("phone")) {
+    db.exec("ALTER TABLE users ADD COLUMN phone TEXT NOT NULL DEFAULT ''");
+  }
+  if (!names.has("service")) {
+    db.exec("ALTER TABLE users ADD COLUMN service TEXT NOT NULL DEFAULT ''");
+  }
+}
+
 function database() {
-  if (globalForDb.maksDb) return globalForDb.maksDb;
+  if (globalForDb.maksDb) {
+    ensureUserColumns(globalForDb.maksDb);
+    return globalForDb.maksDb;
+  }
   const file =
     process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "maks.db");
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -101,6 +115,8 @@ function database() {
       name TEXT NOT NULL,
       email TEXT NOT NULL UNIQUE COLLATE NOCASE,
       password_hash TEXT NOT NULL,
+      phone TEXT NOT NULL DEFAULT '',
+      service TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS sessions (
@@ -110,6 +126,7 @@ function database() {
       FOREIGN KEY (user_id) REFERENCES users(id)
     );
   `);
+  ensureUserColumns(db);
   globalForDb.maksDb = db;
   return db;
 }
@@ -242,15 +259,28 @@ export type Account = {
   passwordHash: string;
 };
 
-export function createAccount(input: { name: string; email: string; passwordHash: string }) {
+export function createAccount(input: {
+  name: string;
+  email: string;
+  passwordHash: string;
+  phone: string;
+  service: string;
+}) {
   const createdAt = new Date().toISOString();
   try {
     const result = database()
       .prepare(
-        `INSERT INTO users (name, email, password_hash, created_at)
-         VALUES (?, ?, ?, ?)`,
+        `INSERT INTO users (name, email, password_hash, phone, service, created_at)
+         VALUES (?, ?, ?, ?, ?, ?)`,
       )
-      .run(input.name, input.email.trim().toLowerCase(), input.passwordHash, createdAt);
+      .run(
+        input.name,
+        input.email.trim().toLowerCase(),
+        input.passwordHash,
+        input.phone,
+        input.service,
+        createdAt,
+      );
     return { id: Number(result.lastInsertRowid), name: input.name, email: input.email.trim().toLowerCase() };
   } catch {
     return null;

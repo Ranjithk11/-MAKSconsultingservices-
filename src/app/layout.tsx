@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Outfit } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { siteUrl, studio } from "@/content/site";
+import { siteUrl, social, studio } from "@/content/site";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -51,6 +51,7 @@ const jsonLd = {
   url: siteUrl,
   email: studio.email,
   telephone: `+${studio.phoneE164}`,
+  sameAs: social.map((item) => item.href),
   areaServed: "IN",
   address: {
     "@type": "PostalAddress",

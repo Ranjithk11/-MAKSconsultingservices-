@@ -23,8 +23,33 @@ export const studio = {
   // partners: "CaryPact · BOT Chain",
 };
 
+export const social = [
+  { name: "Instagram", href: "https://www.instagram.com/maks_consulting.in" },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/maks-bussiness-and-consulting-services-llp",
+  },
+  { name: "YouTube", href: "https://www.youtube.com/@MAKS-Consulting" },
+] as const;
+
 export function joinWhatsAppHref() {
   return `https://wa.me/${studio.phoneE164}?text=${encodeURIComponent(studio.greeting)}`;
+}
+
+export function registrationWhatsAppHref(details: {
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+}) {
+  const message = [
+    "New MAKS registration",
+    `Name: ${details.name}`,
+    `Email: ${details.email}`,
+    `Mobile: ${details.phone}`,
+    `Service: ${details.service}`,
+  ].join("\n");
+  return `https://wa.me/${studio.phoneE164}?text=${encodeURIComponent(message)}`;
 }
 
 export const scheme = {

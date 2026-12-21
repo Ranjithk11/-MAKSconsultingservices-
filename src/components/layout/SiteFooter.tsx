@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { offerings } from "@/content/offerings";
 import { joinWhatsAppHref, studio } from "@/content/site";
 
@@ -88,6 +89,11 @@ export function SiteFooter() {
               {studio.website}
             </a>
           </section>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 border-t border-[#071a33]/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[0.72rem] uppercase tracking-[0.22em] text-brass">Follow</p>
+          <SocialLinks idPrefix="footer" />
         </div>
       </Container>
       <Container className="flex flex-col items-center gap-1 border-t border-[#071a33]/10 py-6 text-center text-xs text-muted-foreground sm:flex-row sm:justify-between sm:text-left">

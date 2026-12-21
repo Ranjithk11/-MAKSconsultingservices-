@@ -12,6 +12,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Logo } from "@/components/layout/Logo";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { offerings } from "@/content/offerings";
 import { joinWhatsAppHref, nav, studio } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -122,6 +123,8 @@ export function SiteHeader() {
                 >
                   Send MAKS on WhatsApp
                 </a>
+                <p className="mt-4 text-[0.72rem] uppercase tracking-[0.22em] text-brass">Follow US</p>
+                <SocialLinks idPrefix="menu" onNavigate={() => setOpen(false)} />
               </nav>
             </DialogContent>
           </Dialog>

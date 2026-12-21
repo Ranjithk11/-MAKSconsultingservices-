@@ -1,4 +1,5 @@
 import { Logo } from "@/components/layout/Logo";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { joinWhatsAppHref, studio } from "@/content/site";
 
 export function StudioCard() {
@@ -52,6 +53,12 @@ export function StudioCard() {
               {studio.phoneDisplay}
             </a>
             . Send the word MAKS. A person replies.
+          </dd>
+        </div>
+        <div>
+          <dt className="text-muted-foreground">Follow</dt>
+          <dd className="mt-2">
+            <SocialLinks idPrefix="contact" />
           </dd>
         </div>
       </dl>
